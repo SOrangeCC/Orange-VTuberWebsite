@@ -1,0 +1,17 @@
+# Every 2 minutes: sync live room status
+*/2 * * * * cd /opt/orange-vtuber-website && docker compose exec -T app npx tsx scripts/sync-live-status.ts >> /var/log/vtuber-sync.log 2>&1
+
+# Every 30 minutes: sync VStock snapshot (if enabled)
+*/30 * * * * cd /opt/orange-vtuber-website && docker compose exec -T app npx tsx scripts/sync-vstock.ts >> /var/log/vtuber-sync.log 2>&1
+
+# Every 6 hours: sync weekly schedule
+0 */6 * * * cd /opt/orange-vtuber-website && docker compose exec -T app npx tsx scripts/sync-weekly-schedule.ts >> /var/log/vtuber-sync.log 2>&1
+
+# Every 12 hours: sync fan creations & Bilibili clip seasons
+30 */12 * * * cd /opt/orange-vtuber-website && docker compose exec -T app npx tsx scripts/sync-fan-creations.ts && docker compose exec -T app npx tsx scripts/sync-song-clips.ts >> /var/log/vtuber-sync.log 2>&1
+
+# Daily 04:00: sync StarBot songs & Danmakus stats
+0 4 * * * cd /opt/orange-vtuber-website && docker compose exec -T app npx tsx scripts/sync-starbot-songs.ts && docker compose exec -T app npx tsx scripts/sync-danmakus-stats.ts >> /var/log/vtuber-sync.log 2>&1
+
+# Daily 04:30: hot backup SQLite (keep 7 days)
+30 4 * * * sqlite3 /opt/orange-vtuber-website/data/app.db ".backup '/opt/orange-vtuber-website/data/backups/app-$(date +\%F).db'" && find /opt/orange-vtuber-website/data/backups -name "app-*.db" -mtime +7 -delete

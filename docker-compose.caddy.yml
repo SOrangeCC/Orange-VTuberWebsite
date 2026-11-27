@@ -1,0 +1,40 @@
+# Mode 2: Standalone VPS with Caddy (Auto HTTPS on ports 80/443)
+# Usage: docker compose -f docker-compose.caddy.yml up -d
+services:
+  app:
+    build: .
+    container_name: orange-vtuber-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=file:/app/data/app.db
+      - CACHE_DIR=/app/data/cache
+    volumes:
+      - ./data:/app/data
+    networks:
+      - web
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: orange-vtuber-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    networks:
+      - web
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  web:
+    driver: bridge

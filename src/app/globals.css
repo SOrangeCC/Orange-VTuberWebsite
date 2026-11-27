@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-palette="winter-ice"] {
+  --bg-paper: #F6FAFE;
+  --bg-surface: #FFFFFF;
+  --bg-ice: #D8EAF9;
+  --bg-ribbon: #C9D9F5;
+  --bg-hair: #EFEDEF;
+  --border-frost: #D4E1F0;
+  --text-ink: #3C3A3F;
+  --text-secondary: #475569;
+  --accent-primary: #1E40AF;
+  --accent-highlight: #3B82F6;
+}
+
+[data-palette="orange"] {
+  --bg-paper: #FFFBF7;
+  --bg-surface: #FFFFFF;
+  --bg-ice: #FFEDD5;
+  --bg-ribbon: #FED7AA;
+  --bg-hair: #F5F0EB;
+  --border-frost: #FDBA74;
+  --text-ink: #292524;
+  --text-secondary: #57534E;
+  --accent-primary: #C2410C;
+  --accent-highlight: #F97316;
+}
+
+[data-palette="sakura"] {
+  --bg-paper: #FFF8FA;
+  --bg-surface: #FFFFFF;
+  --bg-ice: #FCE7F3;
+  --bg-ribbon: #FBCFE8;
+  --bg-hair: #F8EEF2;
+  --border-frost: #F9A8D4;
+  --text-ink: #3B2D35;
+  --text-secondary: #6B5563;
+  --accent-primary: #BE185D;
+  --accent-highlight: #EC4899;
+}
+
+[data-palette="mint"] {
+  --bg-paper: #F4FBF9;
+  --bg-surface: #FFFFFF;
+  --bg-ice: #D1FAE5;
+  --bg-ribbon: #A7F3D0;
+  --bg-hair: #ECF3F0;
+  --border-frost: #A7F3D0;
+  --text-ink: #1F2937;
+  --text-secondary: #4B5563;
+  --accent-primary: #047857;
+  --accent-highlight: #10B981;
+}
+
+[data-palette="violet"] {
+  --bg-paper: #FAF8FF;
+  --bg-surface: #FFFFFF;
+  --bg-ice: #EDE9FE;
+  --bg-ribbon: #DDD6FE;
+  --bg-hair: #F2EFFA;
+  --border-frost: #C4B5FD;
+  --text-ink: #2E2842;
+  --text-secondary: #5B5377;
+  --accent-primary: #6D28D9;
+  --accent-highlight: #8B5CF6;
+}
+
+[data-theme="dark"] {
+  --bg-paper: #0F172A;
+  --bg-surface: #1E293B;
+  --bg-ice: #172554;
+  --bg-ribbon: #1E3A8A;
+  --bg-hair: #1E293B;
+  --border-frost: #334155;
+  --text-ink: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --accent-primary: #93C5FD;
+  --accent-highlight: #60A5FA;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  font-family: "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@keyframes pulse-live {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+.animate-live-dot {
+  animation: pulse-live 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

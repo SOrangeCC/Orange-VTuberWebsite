@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" fill="none">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="480" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EAF4FD" />
+      <stop offset="100%" stop-color="#D4E4F7" />
+    </linearGradient>
+  </defs>
+  <rect width="480" height="600" rx="28" fill="url(#cardBg)" />
+  <circle cx="240" cy="210" r="76" fill="#FFFFFF" fill-opacity="0.9" />
+  <path d="M120 460c14-82 62-128 120-128s106 46 120 128" fill="#FFFFFF" fill-opacity="0.9" />
+  <path d="M168 188c14-42 50-66 72-66s58 24 72 66" stroke="#93C5FD" stroke-width="6" stroke-linecap="round" />
+  <text x="240" y="534" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="18" font-weight="600">
+    Replace with your portrait in public/images/
+  </text>
+</svg>

@@ -1,0 +1,33 @@
+# Mode 1 (Default): Cloudflare Tunnel (no host ports 80/443/3000 exposed)
+# Replace image with your GitHub username/repo, or use `build: .`
+services:
+  app:
+    build: .
+    # image: ghcr.io/your-username/orange-vtuber-website:latest
+    container_name: orange-vtuber-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=file:/app/data/app.db
+      - CACHE_DIR=/app/data/cache
+    volumes:
+      - ./data:/app/data
+    networks:
+      - web
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: orange-vtuber-cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    depends_on:
+      - app
+    networks:
+      - web
+
+networks:
+  web:
+    driver: bridge

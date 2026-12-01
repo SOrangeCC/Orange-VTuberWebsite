@@ -19,7 +19,8 @@
     "sync:creations": "tsx scripts/sync-fan-creations.ts",
     "sync:vstock": "tsx scripts/sync-vstock.ts",
     "sync:clips": "tsx scripts/sync-song-clips.ts",
-    "push:schedule": "tsx scripts/local-push-schedule.ts"
+    "push:schedule": "tsx scripts/local-push-schedule.ts",
+    "collect:guards": "tsx scripts/collect-guards.ts"
   },
   "dependencies": {
     "better-sqlite3": "^11.8.1",

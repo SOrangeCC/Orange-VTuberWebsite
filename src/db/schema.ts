@@ -135,6 +135,21 @@ export const vstockSnapshots = sqliteTable("vstock_snapshots", {
   syncedAt: text("synced_at").notNull(),
 });
 
+// 8. 大航海（舰长 / 提督 / 总督）记录表（可选功能：ENABLE_GUARD_COLLECTOR=true 时启用）
+export const guardEvents = sqliteTable("guard_events", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  uid: text("uid").notNull(),
+  username: text("username").notNull(),
+  guardLevel: integer("guard_level").notNull(), // 1=总督, 2=提督, 3=舰长
+  guardName: text("guard_name").notNull(),
+  num: integer("num").notNull().default(1),
+  price: integer("price").notNull().default(0), // 金瓜子/电池（1000 = 1 元）
+  source: text("source").notNull().default("ws"), // "ws" | "toplist" | "manual"
+  eventKey: text("event_key").notNull().unique(),
+  happenedAt: text("happened_at").notNull(),
+  createdAt: text("created_at").notNull(),
+});
+
 export type LiveStatusCache = typeof liveStatusCache.$inferSelect;
 export type WeeklySchedule = typeof weeklySchedules.$inferSelect;
 export type Song = typeof songs.$inferSelect;
@@ -142,3 +157,4 @@ export type SongClip = typeof songClips.$inferSelect;
 export type FanCreation = typeof fanCreations.$inferSelect;
 export type StreamStatsSnapshot = typeof streamStatsSnapshots.$inferSelect;
 export type VStockSnapshot = typeof vstockSnapshots.$inferSelect;
+export type GuardEvent = typeof guardEvents.$inferSelect;

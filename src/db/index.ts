@@ -181,6 +181,22 @@ export function ensureTables(): void {
       source_url TEXT NOT NULL,
       synced_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS guard_events (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      uid TEXT NOT NULL,
+      username TEXT NOT NULL,
+      guard_level INTEGER NOT NULL,
+      guard_name TEXT NOT NULL,
+      num INTEGER NOT NULL DEFAULT 1,
+      price INTEGER NOT NULL DEFAULT 0,
+      source TEXT NOT NULL DEFAULT 'ws',
+      event_key TEXT NOT NULL UNIQUE,
+      happened_at TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS guard_events_happened_at_idx ON guard_events(happened_at);
   `);
 
   const scheduleCols = getSqlite()

@@ -108,6 +108,7 @@ npm run dev
 * **B 站动态同步遇到 HTTP 412**：B 站对海外/数据中心 IP 的 `web-dynamic` 接口有风控限制。可以在本地 PC 的 `.env` 填入 `SITE\_URL=https://你的域名` 与 `ADMIN\_TOKEN`，运行 `npm run push:schedule` 从本地家用网络抓图推送至服务器，或直接通过 `/admin` 上传周表。
 * **Danmakus 统计 / V股遇 Cloudflare 403**：由于上游启用了 Cloudflare 人机质询，服务器无法直接拉取时，可通过 `/admin` 的「数据 / V股快照」标签页手动推送 JSON。
 * **歌切音频存储**：为避免大量音频流耗尽 VPS 出站带宽，推荐直接关联 B 站 BV 号，或在 `.env` 配置 Cloudflare R2（`R2\_\*`）启用预签名直传。
+* **大航海（舰长/提督/总督）收集（可选）**：默认关闭。如需按时间段统计和导出上舰名单，在 `.env` 设置 `ENABLE_GUARD_COLLECTOR=true` 并重启服务，即可在 `/admin` 的「大航海名单」标签页开启实时弹幕监听、拉取当前在舰名单，或单独运行 `npm run collect:guards` 后台采集，并支持按日期区间筛选、去重、复制名单与导出 CSV。
 
 \---
 
